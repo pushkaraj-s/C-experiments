@@ -11,7 +11,7 @@ struct Node{
 
 static int idx = -1;
 
-// Recursive fun=nction to build binary tree
+// Recursive function to build binary tree
 struct Node* buildTree(int* preorder){
     idx++;
     if(preorder[idx] == -1){
