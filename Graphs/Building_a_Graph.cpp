@@ -36,6 +36,27 @@ public:
 
 int main(){
 
+    /*
+        Undirected graph with 5 vertices (0 to 4)
+
+                               (4)
+                              /
+                 (0)       (2)
+                   \       / \
+                    \     /   \
+                     \   /     \
+                      (1)-------(3)
+
+        Edges: 0-1, 1-2, 1-3, 2-3, 2-4
+
+        Adjacency list:
+            0 - (1)
+            1 - (0, 2, 3)
+            2 - (1, 3, 4)
+            3 - (1, 2)
+            4 - (2)
+    */
+
     Graph g(5);
 
     g.addEdge(0, 1);
