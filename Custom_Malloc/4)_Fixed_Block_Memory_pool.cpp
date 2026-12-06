@@ -62,24 +62,29 @@ public:
     // Allocate memory
     void* alloc(size_t size) {
 
-        // TODO 1:
         // Check whether requested size is valid.
+        if(size == 0 || size > blockSize * freeCount){
+            cout << "Invalid Size!" << endl;
+            return nullptr;
+        }
 
-        // TODO 2:
         // Check whether freeList is empty.
+        if(freeList == nullptr){
+            cout << "FreeList empty!" << endl;
+            return nullptr;
+        }
 
-        // TODO 3:
         // Get the first available block.
+        Node* n = freeList;
 
-        // TODO 4:
         // Update freeList.
+        freeList = n->next;
 
-        // TODO 5:
         // Decrease freeCount.
+        freeCount--;
 
-        // TODO 6:
         // Return allocated memory.
-
+        return n;
         return nullptr;
     }
 
