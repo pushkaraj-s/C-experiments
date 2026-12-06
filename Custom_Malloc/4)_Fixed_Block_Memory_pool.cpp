@@ -27,24 +27,36 @@ public:
           capacity(cap),
           freeCount(0) {
 
-        // TODO 1:
+        if(cap == 0){
+            return;
+        }
+
         // Allocate memory for the entire pool.
+        arena = new uint8_t[cap * blockSize];
 
-        // TODO 2:
         // Divide the arena into blocks.
-
-        // TODO 3:
-        // Connect all blocks using a linked list.
+        for(size_t i=0; i < cap; i++){
+            // Block i starts i*blockSize bytes into the arena; treat that address as a Node
+            Node* n = reinterpret_cast<Node*>(arena + i * blockSize);
+            
+            // Connect all blocks using a linked list.
+            n->next = freeList;
+            freeList = n;
+            freeCount++;
+        }
 
     }
 
 
     // Destructor
     ~MemoryPool() {
-
-        // TODO:
         // Release dynamically allocated memory.
+        delete[] arena;
     }
+
+    // Disable copying: a copy would share the same arena, and both destructors would delete[] it (double free)
+    MemoryPool(const MemoryPool&) = delete;
+    MemoryPool& operator=(const MemoryPool&) = delete;
 
 
     // Allocate memory
