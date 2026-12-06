@@ -5,7 +5,7 @@ using namespace std;
 // We will write Fixed block allocator here
 
 class MemoryPool {
-
+    // This struct will help us create Linked list to store free blocks
     struct Node {
         Node* next;
     };
@@ -120,11 +120,8 @@ public:
 
     // Return available blocks
     size_t available() const {
-
-        // TODO:
         // Return the number of available blocks.
-
-        return 0;
+        return freeCount;
     }
 };
 
@@ -132,6 +129,7 @@ public:
 // Test your implementation
 int main() {
 
+    // MemoryPool(size_t cap, size_t bsz)
     MemoryPool pool(5, 32);
 
     cout << "Available blocks: " << pool.available() << endl;
