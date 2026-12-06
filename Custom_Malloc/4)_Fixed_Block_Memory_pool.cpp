@@ -92,18 +92,29 @@ public:
     // Deallocate memory
     void free(void* p) {
 
-        // TODO 1:
-        // Handle nullptr.
+        // Handle nullptr
+        if(p == nullptr){
+            cout << "Trying to free nullptr!" << endl;
+            return;
+        }
 
-        // TODO 2:
+        // Reject pointers that are outside the arena or not at the start of a block
+        uint8_t* bp = static_cast<uint8_t*>(p);
+        if(bp < arena || bp >= arena + capacity * blockSize ||
+           (bp - arena) % blockSize != 0){
+            cout << "Pointer not from this pool!" << endl;
+            return;
+        }
+
         // Convert the pointer into a Node pointer.
+        Node* n = static_cast<Node*>(p);
 
-        // TODO 3:
         // Insert the released block into freeList.
+        n->next = freeList;
+        freeList = n;
 
-        // TODO 4:
         // Increase freeCount.
-
+        freeCount++;
     }
 
 
