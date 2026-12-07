@@ -113,5 +113,9 @@ int main(){
 
     printTrie(root);
 
+    printf("Search for CATTLE: %d\n", searchTrie(root, "CATTLE"));
+    printf("Search for CATTLE: %d\n", searchTrie(root, "CAT"));
+    printf("Search for CATTLE: %d\n", searchTrie(root, "KITTEN"));
+
     return 0;
 }
