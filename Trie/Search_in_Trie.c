@@ -80,6 +80,25 @@ void printTrie(trienode *root){
     return;
 }
 
+// searchTrie: walk down from the root one character at a time; if any character's child node is missing, the word is not in the trie.
+// Reaching the last character isn't enough (it may just be a prefix, e.g. "CAT" in "CATTLE"), so the word exists only if that last node is terminal.
+bool searchTrie(trienode *root, char *signedtext){
+    unsigned char *text = (unsigned char *)signedtext;
+    int length = strlen(signedtext);
+    trienode *tmp = root;
+
+    for(int i=0; i < length; i++){
+        if(tmp->children[text[i]] == NULL){
+            return false;
+        }
+        
+        unsigned char c = text[i];
+        tmp = tmp->children[c];
+    }
+
+    return tmp->terminal;
+}
+
 int main(){
     trienode *root = NULL;
     
