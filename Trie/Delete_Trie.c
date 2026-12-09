@@ -80,6 +80,53 @@ void printTrie(trienode *root){
     return;
 }
 
+bool node_has_children(trienode *node){
+    if(node == NULL){
+        return false;
+    }
+
+    for(int i=0; i < NUM_CHARS; i++){
+        if(node->children[i] != NULL){
+            // There's at least one child
+            return true;
+        }
+    }
+
+    return false;
+}
+
+trienode* deleteStringRecursive(trienode *node, unsigned char *text, bool *deleted){
+    if(node == NULL){
+        return node;
+    }
+
+    if(*text == '\0'){
+        if(node->terminal){
+            node->terminal = false;
+            *deleted = true;
+
+            if(node_has_children(node) == false){
+                free(node);
+                node = NULL;
+            }
+        }
+
+        return node;
+    }
+
+    // text+1 moves the pointer past the current char, so the child call handles the rest of the word (e.g. "CAT" -> "AT")
+    node->children[text[0]] = deleteStringRecursive(node->children[text[0]], text+1, deleted);
+
+    if(*deleted && 
+        node_has_children(node) == false && 
+        node->terminal == false){
+            free(node);
+            node = NULL;
+        }
+    
+    return node;
+}
+
 int main(){
     trienode *root = NULL;
     
