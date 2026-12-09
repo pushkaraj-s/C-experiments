@@ -127,6 +127,23 @@ trienode* deleteStringRecursive(trienode *node, unsigned char *text, bool *delet
     return node;
 }
 
+bool deleteString(trienode **root, char *signedtext){
+    unsigned char *text = (unsigned char *)signedtext;
+    // Return true if we deleted something
+    // False if we did not delete anything
+    bool result = false;
+
+    if(*root == NULL){
+        return false;
+    }
+
+    // This is a technique that allows us to pass in single pointer (*root) 
+    // but still be able to change the root value, In case all the nodes below get deleted
+    // and I need to set root = NULL
+    *root = deleteStringRecursive(*root, text, &result);
+    return result;
+}
+
 int main(){
     trienode *root = NULL;
     
@@ -139,6 +156,12 @@ int main(){
     trieInsert(&root, "CAT");
     trieInsert(&root, "HAPPY");
 
+    printTrie(root);
+
+    deleteString(&root, "KIN");
+    deleteString(&root, "CAT");
+
+    printf("After Deletion: \n\n");
     printTrie(root);
 
     return 0;
