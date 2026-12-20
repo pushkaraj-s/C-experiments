@@ -2,3 +2,8 @@
 *.out
 .DS_Store
 .vscode/
+
+# Local scratch text files
+/student.txt
+/test.txt
+/text.txt
